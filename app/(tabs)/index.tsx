@@ -1,98 +1,94 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { Image, ScrollView, StyleSheet, Text } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function App() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView contentContainerStyle={styles.centro}>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <Text style={[styles.etecIta]}>
+        ETEC DE ITANHAÉM
+      </Text>
+
+      <Image 
+        style={[styles.cpsLogo]}
+        source={{uri:'https://imgs.search.brave.com/aidv7CsNLPxO2ZTuDK8H5BxyC6WaFqE4-un5NL81Ru4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9ia3Bz/aXRlY3BzbmV3LmJs/b2IuY29yZS53aW5k/b3dzLm5ldC91cGxv/YWRzaXRlY3BzL3Np/dGVzLzEvMjAyMi8w/OC9jcHMtbG9nby1p/ZGVudGlkYWRlLmpw/Zw'}}  
+      />
+
+      <Text style={[styles.InfoTec, styles.corRoxo, styles.containerBorda, styles.sublinhado]}>
+        Informática p/ Internet
+      </Text>
+
+      <Image 
+        style={[styles.socrates]}
+        source={{uri:'https://imgs.search.brave.com/AWqmJ2rstuWQTO1dwjSXmNUzZJoO2H0UbHLZpSjJQIs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2Y0LzMw/LzVjL2Y0MzA1YzBm/NTExMzBlMDQzM2M1/OTliYjBjYjFmODRi/LmpwZw'}}  
+      />
+
+      <Text style={[styles.textSocrates]}>
+        "Democracia Corithiana"
+      </Text>
+
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+
+  etecIta: {
+    fontSize:30,
+    marginBottom: 15,
+    color: '#ffffff',
+  },
+
+  cpsLogo: {
+    width: 300,
+    height: 100,
+    marginBottom: 15,
+    borderRadius: 5,
+  },
+
+  socrates: {
+    width: 350,
+    height: 500,
+    marginBottom: 30,
+    borderColor: '#ffffff',
+    borderWidth: 1,
+    borderRadius: 30,
+  },
+
+  textSocrates: {
+    fontSize: 20,
+    color: '#ffffff',
+  },
+
+  centro: {
+    padding: 40,
     alignItems: 'center',
-    gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  containerBorda: {
+    padding: 30,
+    height: 100,
+    alignItems: 'center',
+    borderColor: '#6b2a6f',
+    backgroundColor: '#000000',
+    borderWidth: 1,
+    borderRadius: 20,
+    borderLeftWidth: 6,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  InfoTec: {
+    fontSize: 20,
+    marginBottom: 10,
   },
+
+  corRoxo: { 
+    color: '#9B59B6' 
+  },
+  
+  sublinhado: {
+    textDecorationLine: 'underline',
+  },
+
 });
+
+
